@@ -1,0 +1,21 @@
+{
+  "name": "passport-fibonacci-auth",
+  "version": "1.0.0",
+  "description": "Sistema de autenticação baseado em Fibonacci + JWT",
+  "main": "index.js",
+  "type": "commonjs",
+  "keywords": [
+    "auth",
+    "jwt",
+    "fibonacci",
+    "security",
+    "passport"
+  ],
+  "author": "Emerson Oliveira",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "jsonwebtoken": "^9.0.3",
+    "sqlite3": "^5.1.7"
+  }
+}

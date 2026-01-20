@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Passport Fibonacci</title>
+</head>
+<body>
+
+<button onclick="openModal()">Login / Registro</button>
+<button onclick="protected()">Área Protegida</button>
+
+<pre id="out"></pre>
+
+<div id="modal" style="display:none;border:1px solid;padding:10px">
+  <input id="user" placeholder="usuário"><br>
+  <input id="pass" placeholder="senha"><br><br>
+  <button onclick="register()">Registrar</button>
+  <button onclick="login()">Login</button>
+  <button onclick="closeModal()">Fechar</button>
+</div>
+
+<script>
+let token = null;
+
+function openModal(){ modal.style.display="block"; }
+function closeModal(){ modal.style.display="none"; }
+
+async function register() {
+  await fetch("/register", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ user:user.value, password:pass.value })
+  });
+}
+
+async function login() {
+  const r = await fetch("/login", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ user:user.value, password:pass.value })
+  });
+  const d = await r.json();
+  token = d.token;
+  out.textContent = "Logado ✅";
+}
+
+async function protected() {
+  const r = await fetch("/protected", {
+    headers:{ Authorization: token }
+  });
+  out.textContent = await r.text();
+}
+</script>
+
+</body>
+</html>
